@@ -6,9 +6,11 @@ rust-version.workspace = true
 
 [dependencies]
 axum = { workspace = true }
+fs-err = { workspace = true, features = ["tokio"] }
 serde = { workspace = true, features = ["derive"] }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "signal"] }
+toml = { workspace = true }
 tower = { workspace = true, features = ["timeout"] }
 tower-http = { workspace = true, features = ["cors", "trace"] }
 tracing = { workspace = true }

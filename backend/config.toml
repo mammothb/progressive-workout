@@ -1,0 +1,9 @@
+[database]
+url = "asdf"
+max_connections = 4
+min_connections = 1
+
+[service]
+host = "0.0.0.0"
+port = "8000"
+
