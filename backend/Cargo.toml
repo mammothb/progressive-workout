@@ -1,0 +1,78 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.91"
+
+[workspace.dependencies]
+shared = { path = "crates/shared" }
+
+anyhow = { version = "1.0.100" }
+axum = { version = "0.8.7" }
+http-body-util = { version = "0.1.3" }
+sea-orm = { version = "1.1.19", features = [
+    "macros",
+    "runtime-tokio-rustls",
+    "sqlx-postgres"
+] }
+sea-orm-migration = { version = "1.1.19", features = [
+    "runtime-tokio-rustls",
+    "sqlx-postgres"
+] }
+serde = { version = "1.0.228", features = ["derive"] }
+thiserror = { version = "2.0.17" }
+tokio = { version = "1.48.0", features = [
+    "macros",
+    "rt-multi-thread",
+    "signal"
+] }
+tower = { version = "0.5.2", features = ["timeout"] }
+tower-http = { version = "0.6.7", features = ["cors", "trace"] }
+tracing = { version = "0.1.43" }
+tracing-subscriber = { version = "0.3.22", features = [
+    "env-filter",
+    "registry"
+] }
+utoipa = { version = "5.4.0", features = ["axum_extras", "uuid", "chrono"] }
+utoipa-swagger-ui = { version = "9.0.2", features = ["axum"] }
+
+[workspace.lints.rust]
+unsafe_code = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -2 }
+# Allowed pedantic lints
+char_lit_as_u8 = "allow"
+collapsible_else_if = "allow"
+collapsible_if = "allow"
+implicit_hasher = "allow"
+map_unwrap_or = "allow"
+match_same_arms = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+similar_names = "allow"
+struct_excessive_bools = "allow"
+too_many_arguments = "allow"
+too_many_lines = "allow"
+used_underscore_binding = "allow"
+# Disallowed restriction lints
+dbg_macro = "warn"
+empty_drop = "warn"
+empty_structs_with_brackets = "warn"
+exit = "warn"
+get_unwrap = "warn"
+if_not_else = "allow"
+print_stderr = "warn"
+print_stdout = "warn"
+rc_buffer = "warn"
+rc_mutex = "warn"
+rest_pat_in_fully_bound_structs = "warn"
+use_self = "warn"
+
+# Diagnostics are not actionable: Enable once https://github.com/rust-lang/rust-clippy/issues/13774 is resolved.
+large_stack_arrays = "allow"
